@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تعلم البرمجة | منصة شاملة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #0a0a2a 0%, #000000 100%);
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* ========== تنسيق الناف بار الموحد ========== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    ul li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    ul li a:hover {
+      border-bottom-color: #00d2ff;
+      color: #00d2ff;
+    }
+
+    /* ========== القسم الرئيسي (لاندينج) ========== */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, rgba(1, 2, 45, 0.9), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .hero-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      width: 100%;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #cccccc;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      color: white;
+      padding: 14px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ========== قسم الكورسات ========== */
+    .courses-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #0f0f2a, #000000);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 50px;
+      background: linear-gradient(135deg, #ffffff, #00d2ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .courses-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      width: 280px;
+      transition: all 0.3s;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+
+    .course-card:hover {
+      transform: translateY(-10px);
+      border-color: #00d2ff;
+      box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2);
+    }
+
+    .course-card h2 {
+      font-size: 60px;
+      color: #00d2ff;
+      margin-bottom: 20px;
+    }
+
+    .course-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .course-card p {
+      color: #bbbbbb;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .course-btn {
+      background: transparent;
+      border: 2px solid #00d2ff;
+      color: #00d2ff;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .course-btn:hover {
+      background: #00d2ff;
+      color: #000;
+    }
+
+    /* ========== معرض الصور ========== */
+    .gallery-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #000000, #0a0a2a);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 15px;
+      width: 300px;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      border-color: #00d2ff;
+      box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .gallery-item h4 {
+      color: #00d2ff;
+      margin: 12px 0 5px;
+      font-size: 20px;
+    }
+
+    .gallery-item p {
+      color: #bbbbbb;
+      font-size: 13px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      border: 3px solid #00d2ff;
+    }
+
+    .lightbox .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: #00d2ff;
+      cursor: pointer;
+    }
+
+    /* ========== قسم المدونات ========== */
+    .blog-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #0f0f2a, #000000);
+    }
+
+    .blog-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .blog-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      width: 350px;
+      transition: all 0.3s;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      border-color: #00d2ff;
+      box-shadow: 0 20px 40px rgba(0, 210, 255, 0.2);
+    }
+
+    .blog-icon {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .blog-card h3 {
+      font-size: 24px;
+      color: #00d2ff;
+      margin-bottom: 10px;
+    }
+
+    .blog-date {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    .blog-card p {
+      color: #cccccc;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      color: #00d2ff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .read-more:hover {
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    /* ========== صفحة عرض المدونة الكاملة ========== */
+    .blog-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.96);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 40px 20px;
+    }
+
+    .blog-overlay.active {
+      display: block;
+    }
+
+    .blog-full {
+      max-width: 800px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #0f0f2a, #0a0a2a);
+      border-radius: 30px;
+      padding: 50px;
+      border: 1px solid #00d2ff;
+      position: relative;
+    }
+
+    .close-blog {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      cursor: pointer;
+      color: #00d2ff;
+      transition: all 0.3s;
+    }
+
+    .close-blog:hover {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .blog-full h1 {
+      font-size: 36px;
+      color: #00d2ff;
+      margin-bottom: 15px;
+    }
+
+    .blog-full-meta {
+      color: #888;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .blog-full-content {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #dddddd;
+    }
+
+    .blog-full-content p {
+      margin-bottom: 20px;
+    }
+
+    .blog-full-content h3 {
+      color: #00d2ff;
+      margin: 25px 0 15px 0;
+      font-size: 28px;
+    }
+
+    .blog-full-content ul {
+      list-style: none;
+      margin: 20px 0;
+    }
+
+    .blog-full-content ul li {
+      padding: 8px 0;
+      padding-right: 25px;
+      position: relative;
+    }
+
+    .blog-full-content ul li:before {
+      content: "✔";
+      color: #00d2ff;
+      position: absolute;
+      right: 0;
+    }
+
+    .back-to-home {
+      display: inline-block;
+      margin-top: 30px;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .back-to-home:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== شرح اللغات ========== */
+    .lang-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #000000, #0a0a2a);
+    }
+
+    .lang-card {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      border-left: 5px solid #00d2ff;
+      transition: all 0.3s;
+    }
+
+    .lang-card:hover {
+      transform: translateX(10px);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-card h3 {
+      font-size: 32px;
+      color: #00d2ff;
+      margin-bottom: 15px;
+    }
+
+    .lang-card p {
+      font-size: 18px;
+      color: #cccccc;
+      line-height: 1.8;
+    }
+
+    /* ========== من نحن (بروتوفوليو) ========== */
+    .about-section {
+      padding: 80px 40px;
+      background: linear-gradient(135deg, #0f0f2a, #000000);
+    }
+
+    .about-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 50px;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .about-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .about-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #00d2ff;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+    }
+
+    .about-header h2 {
+      font-size: 36px;
+      color: #00d2ff;
+      margin-bottom: 10px;
+    }
+
+    .about-header h2 span {
+      color: #ffffff;
+    }
+
+    .about-header p {
+      font-size: 18px;
+      color: #cccccc;
+    }
+
+    .about-bio {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .about-bio h3 {
+      font-size: 28px;
+      color: #00d2ff;
+      margin-bottom: 15px;
+    }
+
+    .about-bio p {
+      font-size: 18px;
+      color: #dddddd;
+      line-height: 1.8;
+    }
+
+    .projects-show {
+      margin-bottom: 40px;
+    }
+
+    .projects-show h3 {
+      font-size: 28px;
+      color: #00d2ff;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .project-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .project-item {
+      background: rgba(0, 210, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      width: 250px;
+      text-align: center;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      transition: all 0.3s;
+    }
+
+    .project-item:hover {
+      transform: translateY(-5px);
+      border-color: #00d2ff;
+    }
+
+    .project-item h4 {
+      font-size: 22px;
+      color: #00d2ff;
+      margin-bottom: 10px;
+    }
+
+    .project-item p {
+      color: #cccccc;
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 210, 255, 0.3);
+    }
+
+    .contact-info h3 {
+      font-size: 28px;
+      color: #00d2ff;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .contact-info a {
+      color: #00d2ff;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: #ffffff;
+    }
+
+    /* ========== فوتر ========== */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #00b4d8, #0077b6);
+      color: white;
+      font-size: 16px;
+    }
+
+    /* ========== ريسponsive ========== */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+
+      ul {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .blog-full {
+        padding: 30px 20px;
+      }
+
+      .blog-full h1 {
+        font-size: 24px;
+      }
+
+      .about-container {
+        padding: 30px 20px;
+      }
+
+      .about-avatar {
+        width: 120px;
+        height: 120px;
+      }
+
+      .about-header h2 {
+        font-size: 28px;
+      }
+
+      .project-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav>
+    <a class="logo" onclick="showMainPage()">💻 DEV LEARN</a>
+    <ul>
+      <li><a onclick="showMainPage(); scrollToSection('home')">الرئيسية</a></li>
+      <li><a onclick="showMainPage(); scrollToSection('courses')">الكورسات</a></li>
+      <li><a onclick="showMainPage(); scrollToSection('blog')">المدونات</a></li>
+      <li><a onclick="showMainPage(); scrollToSection('gallery')">معرض الصور</a></li>
+      <li><a onclick="showMainPage(); scrollToSection('languages')">اللغات</a></li>
+      <li><a href="#" onclick="showAboutPage(); return false;">من نحن</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== المحتوى الرئيسي ========== -->
+  <div id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <div class="hero-text">
+          <h1>ابدأ رحلتك في تعلم البرمجة</h1>
+          <p>تعلم HTML و CSS و JavaScript من الصفر وصمّم مواقع احترافية بنفسك بدون خبرة سابقة</p>
+          <a href="#courses" class="cta-btn">ابدأ الآن مجانًا 🚀</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&h=400&fit=crop" alt="تعلم البرمجة">
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section class="courses-section" id="courses">
+      <h2 class="section-title">📚 الكورسات المتاحة</h2>
+      <div class="courses-grid">
+        <div class="course-card">
+          <h2>HTML</h2>
+          <h3>لغة الترميز</h3>
+          <p>تعلم هيكلة صفحات الويب بالشكل الصحيح</p>
+          <a href="https://www.youtube.com/results?search_query=html+course" target="_blank">
+            <button class="course-btn">اضغط هنا للذهاب للدورة ▶</button>
+          </a>
+        </div>
+        <div class="course-card">
+          <h2>CSS</h2>
+          <h3>التنسيق والتصميم</h3>
+          <p>تعلم تصميم وتجميل المواقع بأحدث التقنيات</p>
+          <a href="https://www.youtube.com/results?search_query=css+course" target="_blank">
+            <button class="course-btn">اضغط هنا للذهاب للدورة ▶</button>
+          </a>
+        </div>
+        <div class="course-card">
+          <h2>JS</h2>
+          <h3>جافا سكريبت</h3>
+          <p>تعلم البرمجة التفاعلية وإضافة الحركة للموقع</p>
+          <a href="https://www.youtube.com/results?search_query=javascript+course" target="_blank">
+            <button class="course-btn">اضغط هنا للذهاب للدورة ▶</button>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section" id="gallery">
+      <h2 class="section-title">🖼️ معرض الصور</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&h=300&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=400&h=300&fit=crop" alt="HTML">
+          <h4>لغة HTML</h4>
+          <p>هيكلة صفحات الويب</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=400&h=300&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=400&h=300&fit=crop" alt="CSS">
+          <h4>لغة CSS</h4>
+          <p>تنسيق وتجميل المواقع</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=300&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=400&h=300&fit=crop" alt="JavaScript">
+          <h4>لغة JavaScript</h4>
+          <p>تفاعل وحركة في الموقع</p>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop')">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=300&fit=crop" alt="Code">
+          <h4>أكواد برمجية</h4>
+          <p>بيئة تطوير متكاملة</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section class="blog-section" id="blog">
+      <h2 class="section-title">📝 أحدث المدونات</h2>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-icon">🚀</div>
+          <h3>أفضل 10 نصائح لتعلم البرمجة بسرعة</h3>
+          <div class="blog-date">25 فبراير 2025</div>
+          <p>تعلم البرمجة رحلة ممتعة لكنها تحتاج لخطة واضحة. في هذا المقال نقدم لك أفضل النصائح لتبدأ رحلتك بنجاح...</p>
+          <a class="read-more" onclick="showBlog(1)">اقرأ المزيد ←</a>
+        </div>
+        <div class="blog-card">
+          <div class="blog-icon">💡</div>
+          <h3>الفرق بين HTML و CSS و JavaScript</h3>
+          <div class="blog-date">20 فبراير 2025</div>
+          <p>كيف تعمل لغات الويب الثلاث معًا؟ شرح مبسط للمبتدئين عن دور كل لغة وكيف تتفاعل لبناء موقع متكامل...</p>
+          <a class="read-more" onclick="showBlog(2)">اقرأ المزيد ←</a>
+        </div>
+        <div class="blog-card">
+          <div class="blog-icon">🎨</div>
+          <h3>أحدث اتجاهات تصميم المواقع 2025</h3>
+          <div class="blog-date">15 فبراير 2025</div>
+          <p>تعرف على أحدث صيحات التصميم في عالم الويب وكيفية تطبيقها في مشاريعك لجعل مواقعك أكثر جاذبية...</p>
+          <a class="read-more" onclick="showBlog(3)">اقرأ المزيد ←</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES SECTION -->
+    <section class="lang-section" id="languages">
+      <h2 class="section-title">📖 شرح لغات البرمجة</h2>
+      <div class="lang-card">
+        <h3>📄 HTML</h3>
+        <p>HTML اختصار لـ HyperText Markup Language وترجمتها: "لغة ترميز النصوص التشعبية". هي اللغة الأساسية المستخدمة في إنشاء صفحات الويب، وهي التي تُحدد هيكل الصفحة (العناوين، الفقرات، الصور، الروابط، القوائم... إلخ).</p>
+      </div>
+      <div class="lang-card">
+        <h3>🎨 CSS</h3>
+        <p>CSS اختصار لـ Cascading Style Sheets وترجمتها: "صفحات الأنماط الانسيابية". CSS هي اللغة المسؤولة عن تجميل وتنسيق صفحات الويب. بمعنى: HTML تبني الهيكل، وCSS تضيف اللون والشكل والتصميم.</p>
+      </div>
+      <div class="lang-card">
+        <h3>⚡ JavaScript</h3>
+        <p>JavaScript هي لغة برمجة تُستخدم بشكل أساسي في صفحات الويب لإضافة تفاعل وحركة وذكاء للصفحة. HTML = هيكل الصفحة، CSS = شكل وتنسيق الصفحة، JavaScript = التفاعل (مثل الضغط، السحب، التحقق، التحميل، إلخ).</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== صفحة المدونة المنبثقة ========== -->
+  <div id="blog-overlay" class="blog-overlay">
+    <div class="blog-full">
+      <div class="close-blog" onclick="closeBlog()">✕</div>
+      <div id="blog-full-content"></div>
+    </div>
+  </div>
+
+  <!-- ========== Lightbox ========== -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="close" onclick="closeLightbox()">✕</div>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <!-- ========== صفحة من نحن ========== -->
+  <div id="about-page" style="display: none;">
+    <section class="about-section">
+      <div class="about-container">
+        <div class="about-header">
+          <img src="po.jpg" alt="صورة شخصية" class="about-avatar">
+          <h2>أهلاً! أنا <span>مصطفى اسامه</span></h2>
+          <p>مطور واجهات أمامية (Frontend Developer) و مطور واجهات خلفية (Backend Developer)</p>
+          <p>أعمل بـ HTML و CSS و JavaScript</p>
+        </div>
+        <div class="about-bio">
+          <h3>📖 عني</h3>
+          <p>هدفي هو تصميم مواقع احترافية. أنا مبرمج مواقع أقدر ابني واجهة الموقع (فرونت اند) والخلفية الخاصة بالموقع (باك اند). أقدم كورسات وشروحات لتعلم البرمجة من الصفر حتى الاحتراف.</p>
+        </div>
+        <div class="projects-show">
+          <h3>🚀 مشاريعي</h3>
+          <div class="project-items">
+            <div class="project-item">
+              <h4>موقع شخصي</h4>
+              <p>موقع شخصي يحتوي على معلوماتي وسيرتي الذاتية</p>
+            </div>
+            <div class="project-item">
+              <h4>منصة تعلم البرمجة</h4>
+              <p>منصة متكاملة لتعلم لغات البرمجة مجاناً</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info">
+          <h3>📞 تواصل معي</h3>
+          <p>📱 الهاتف: <a href="tel:01050227695">01050227695</a></p>
+          <p>📷 انستا: <a href="#">eng_moztava</a></p>
+          <p>📘 فيس بوك: <a href="#">Mostafa Osama</a></p>
+          <p>📨 تليجرام: <a href="#">@moustafa7702</a></p>
+        </div>
+      </div>
+    </section>
+    <footer>© 2025 مصطفى اسامه. جميع الحقوق محفوظة.</footer>
+  </div>
+
+  <footer id="main-footer">© 2025 منصة تعلم البرمجة. جميع الحقوق محفوظة.</footer>
+
+  <script>
+    // بيانات المدونات الطويلة المليانة كلام
+    const blogData = {
+      1: {
+        title: "🚀 أفضل 10 نصائح لتعلم البرمجة بسرعة",
+        date: "25 فبراير 2025",
+        content: `
+          <p>تعلم البرمجة رحلة ممتعة لكنها تحتاج لخطة واضحة. في هذا المقال نقدم لك أفضل النصائح لتبدأ رحلتك بنجاح وتتجنب الأخطاء الشائعة التي يقع فيها المبتدئون.</p>
+          
+          <h3>1️⃣ ابدأ بالأساسيات</h3>
+          <p>لا تحاول تعلّم كل شيء مرة واحدة. ابدأ بلغة واحدة مثل Python أو JavaScript وتعلم أساسياتها جيداً قبل الانتقال للغات الأخرى. الأساسيات القوية هي مفتاح النجاح في البرمجة. خصص وقتاً يومياً للتعلم، حتى لو كان ساعة واحدة فقط. الاستمرارية أهم من الكمية.</p>
+          
+          <h3>2️⃣ طبق عملياً كل يوم</h3>
+          <p>النظرية وحدها لا تكفي أبداً. تأكد من كتابة كود كل يوم، ولو كان بسيطاً مثل "Hello World" أو آلة حاسبة بسيطة. الممارسة اليومية هي مفتاح الإتقان. حاول تطبيق كل مفهوم تتعلمه فوراً. البرمجة مثل الرياضة، كلما تمرنت أكثر، أصبحت أفضل.</p>
+          
+          <h3>3️⃣ ابنِ مشاريع حقيقية</h3>
+          <p>بعدما تتعلم الأساسيات، ابدأ ببناء مشاريع صغيرة وحقيقية. مثال: حاسبة بسيطة، تطبيق قائمة مهام (To-Do List)، موقع شخصي (Portfolio)، لعبة بسيطة (Tic-Tac-Toe). المشاريع هي ما ستضيفه لسيرتك الذاتية وتظهر مهاراتك الحقيقية لأصحاب العمل.</p>
+          
+          <h3>4️⃣ استخدم مصادر متعددة</h3>
+          <p>لا تعتمد على مصدر واحد فقط. استخدم اليوتيوب (قنوات مثل Elzero Web School، Codezilla)، كورسيرا، يوديمي، والوثائق الرسمية للغات التي تتعلمها. كل مصدر له أسلوب مختلف في الشرح، مما يساعدك على فهم المعلومة من زوايا متعددة.</p>
+          
+          <h3>5️⃣ انضم للمجتمعات التقنية</h3>
+          <p>مجتمعات المبرمجين مفيدة جداً لطرح الأسئلة والحصول على المساعدة. انضم إلى: Stack Overflow (أفضل موقع للأسئلة البرمجية)، Reddit (مجتمعات r/learnprogramming)، Discord (سيرفرات برمجية)، مجموعات فيسبوك (مثل "مبرمجي مصر"). لا تخف من طرح الأسئلة، الجميع كان مبتدئاً يوماً ما.</p>
+          
+          <h3>6️⃣ تعلم كيف تبحث عن الحلول</h3>
+          <p>المبرمج الجيد ليس من يحفظ كل شيء، بل من يعرف كيف يبحث عن الحلول بفعالية. تعلم استخدام Google بشكل احترافي (استخدم الكلمات المفتاحية الصحيحة). تعلم استخدام ChatGPT كمساعد ذكي، لكن لا تعتمد عليه بشكل كامل. فهم الحل أهم من مجرد نسخه.</p>
+          
+          <h3>7️⃣ استخدم Git و GitHub</h3>
+          <p>تعلم نظام التحكم في الإصدارات Git وكيفية رفع مشاريعك على GitHub. هذا مهم جداً لسيرتك الذاتية وللعمل الجماعي. GitHub هو الـ CV الخاص بالمبرمج. ارفع كل مشاريعك عليه، حتى الصغيرة منها. هذا يظهر لأصحاب العمل أنك جاد ومستمر في التعلم.</p>
+          
+          <h3>8️⃣ لا تخف من الأخطاء</h3>
+          <p>الأخطاء جزء طبيعي ومهم من رحلة التعلم. كل خطأ هو فرصة لفهم أعمق للموضوع. تعلم كيف تقرأ وتفهم رسائل الخطأ (Error Messages). هي ليست عدوك، بل دليلك لما حدث خطأ. أفضل المبرمجين هم من يرتكبون أخطاء أكثر، لأنهم يجربون أشياء جديدة باستمرار.</p>
+          
+          <h3>9️⃣ تعلم الخوارزميات وهياكل البيانات</h3>
+          <p>هذا الجزء مهم جداً لتطوير مهاراتك في حل المشكلات، خاصة إذا كنت تريد العمل في شركات كبرى مثل Google, Facebook, Amazon. تعلم الـ Arrays, Linked Lists, Stacks, Queues, Trees, Hash Tables. هذا سيحسن طريقة تفكيرك البرمجي بشكل كبير.</p>
+          
+          <h3>🔟 استمر ولا تستسلم أبداً</h3>
+          <p>تعلم البرمجة يحتاج وقت وصبر وكثير من التحديات. قد تشعر بالإحباط في بعض الأيام، وهذا طبيعي جداً. خصص وقتاً يومياً للتعلم وسترى نتائج مذهلة بعد بضعة أشهر. تذكر: كل مبرمج محترف كان يوماً مبتدئاً مثلك تماماً. الفرق بين الناجح وغيره هو الاستمرارية.</p>
+          
+          <p style="background: rgba(0,210,255,0.1); padding: 20px; border-radius: 15px; margin-top: 30px;"><strong>💡 الخلاصة:</strong> ابدأ صغيراً، طبّق باستمرار، ولا تقارن نفسك بغيرك. كل مبرمج له رحلته الخاصة وسرعته في التعلم. الأهم هو أن تكون مستمراً ولا تتوقف. طريق الألف ميل يبدأ بخطوة، وكل سطر كود تكتبه يقرّبك من هدفك. استمتع بالرحلة وليس فقط بالنتيجة النهائية. 🔥</p>
+        `
+      },
+      2: {
+        title: "💡 الفرق بين HTML و CSS و JavaScript",
+        date: "20 فبراير 2025",
+        content: `
+          <p>كيف تعمل لغات الويب الثلاث معًا؟ شرح مبسط ومفصل للمبتدئين عن دور كل لغة وكيف تتفاعل لبناء موقع متكامل. لو حابب تفهم عالم تطوير الويب، لازم تعرف إن كل لغة من دول ليها دور محدد ومهم. خلينا نشبههم ببيت حقيقي عشان تفهم الفرق بسهولة.</p>
+          
+          <h3>🏗️ HTML - الهيكل الأساسي (العمود الفقري)</h3>
+          <p>HTML هي لغة الترميز التي تبني هيكل الصفحة من الصفر. تخيلها كهيكل عظمي للمنزل، أو زي الأساسات والجدران والأعمدة. HTML تحدد أماكن العناوين، الفقرات، الصور، الروابط، القوائم، الجداول، النماذج... إلخ. بدون HTML، الصفحة بتكون فارغة تماماً زي الأرض الخالية من المباني.</p>
+          <p>مثال بسيط: لو عايز تكتب عنوان رئيسي في صفحتك، هتستخدم علامة &lt;h1&gt;. لو عايز تكتب فقرة، هتستخدم &lt;p&gt;. لو عايز تحط رابط، هتستخدم &lt;a&gt;. HTML بتدي المحتوى ترتيباً ومعنى.</p>
+          
+          <h3>🎨 CSS - التجميل والديكور (الطلاء والأثاث)</h3>
+          <p>CSS هي المسؤولة عن تزيين الصفحة وجعلها جميلة وجذابة للمستخدم. تخيل إن HTML هو هيكل البيت العظمي، و CSS هي الدهانات، ورق الجدران، السيراميك، الستائر، الإضاءة، والأثاث. CSS تتحكم في: الألوان، الخطوط، أحجام العناصر، المسافات بين العناصر، الخلفيات، الظلال، الحدود، والرسوم المتحركة البسيطة.</p>
+          <p>مثال: نفس الفقرة اللي كتبتها ب HTML تقدر تخلي لونها أزرق، حجم خطها كبير، تضيفلها خلفية رمادية، وتخليها في نص الصفحة. CSS بتدي الصفحة هوية بصرية وتجربة مستخدم ممتعة.</p>
+          
+          <h3>⚡ JavaScript - الحركة والتفاعل (الذكاء والكهرباء)</h3>
+          <p>JavaScript هي لغة البرمجة اللي بتجعل الصفحة تتحرك وتتفاعل مع المستخدم. تخيل إن HTML هو هيكل البيت، وCSS هو الديكور، وJavaScript هي الكهرباء والأجهزة الذكية والإلكترونيات. بفضلها، عند الضغط على زر يظهر شيء جديد، تنزلق القوائم بشكل أنيق، تتغير المحتويات بدون إعادة تحميل الصفحة، تظهر رسائل منبثقة، ويتم التحقق من صحة البيانات اللي يدخلها المستخدم في النماذج.</p>
+          <p>مثال عملي: لو عندك نموذج تسجيل دخول، JavaScript تقدر تتأكد إن المستخدم كتب البريد الإلكتروني بشكل صحيح قبل إرسال البيانات. أو لما المستخدم يضغط على زر "أظهر المزيد"، يظهر له نص إضافي على نفس الصفحة بدون ما يروح لصفحة جديدة.</p>
+          
+          <h3>🔗 كيف يعملون معاً؟</h3>
+          <p>في أي موقع ويب حديث، اللغات التلاتة شغالة مع بعض في انسجام تام. المتصفح (Chrome, Firefox, Safari) يقرأهم معاً ويعرض الصفحة النهائية للمستخدم. HTML هي العمود الفقري، CSS هي الوجهة الجمالية، وJavaScript هي العقل المفكر. المواقع الكبيرة زي فيسبوك، يوتيوب، وتويتر تعتمد على اللغات التلاتة بشكل أساسي.</p>
+          
+          <p style="background: rgba(0,210,255,0.1); padding: 20px; border-radius: 15px; margin-top: 30px;"><strong>💡 الخلاصة:</strong> كل لغة لها دورها المختلف، لكن معاً يبنون مواقع ويب متكاملة وقوية وممتعة للمستخدم. ترتيب التعلم الصحيح للمبتدئين هو: HTML أولاً (عشان تبني الهيكل)، ثم CSS (عشان تجمله وتزينه)، وأخيراً JavaScript (عشان تخليه يتحرك ويتفاعل). بالتوفيق في رحلتك! 🚀</p>
+        `
+      },
+      3: {
+        title: "🎨 أحدث اتجاهات تصميم المواقع 2025",
+        date: "15 فبراير 2025",
+        content: `
+          <p>تعرف على أحدث صيحات التصميم في عالم الويب لعام 2025 وكيفية تطبيقها في مشاريعك لجعل مواقعك أكثر جاذبية واحترافية. مجال تصميم الويب يتطور بسرعة كبيرة، ومواكبة أحدث الاتجاهات تبقى مواقعك مميزة وعصرية.</p>
+          
+          <h3>1️⃣ التصميم ثلاثي الأبعاد (3D Elements)</h3>
+          <p>استخدام عناصر ثلاثية الأبعاد أصبح أكثر شيوعاً بفضل تحسين أداء المتصفحات الحديثة وقوة معالجات الأجهزة الحالية. يمكنك إضافة نماذج 3D تفاعلية باستخدام مكتبة Three.js. الخلفيات ثلاثية الأبعاد، البطاقات الدوارة، والصور ذات العمق تعطي انطباعاً تقنياً حديثاً. هذا الاتجاه يخلق تجربة غامرة للمستخدم ويجعل موقعك لا يُنسى.</p>
+          
+          <h3>2️⃣ الوضع المظلم (Dark Mode) كلاسيكي</h3>
+          <p>الوضع المظلم لم يعد مجرد رفاهية أو خيار إضافي، بل أصبح ضرورة ملحة. معظم المستخدمين يفضلون التصفح في الوضع المظلم لأنه يريح العين، خاصة في الليل أو في الإضاءة المنخفضة، كما أنه يوفر طاقة البطارية في الشاشات الحديثة (OLED و AMOLED). تأكد من أن موقعك يدعم التبديل بين الوضع الفاتح والداكن بسلاسة، ويُفضل أن يحفظ المتصفح اختيار المستخدم.</p>
+          
+          <h3>3️⃣ التمرير السلس والتأثيرات المتوازية (Smooth Scrolling & Parallax)</h3>
+          <p>حركات التمرير السلسة وتأثيرات Parallax (الخلفية تتحرك أبطأ من المحتوى) تجعل تجربة المستخدم أكثر متعة واحترافية. هذا الاتجاه يجعل استكشاف المحتوى يشبه القصة التفاعلية. عند التمرير لأسفل، تظهر العناصر بتأثيرات fade in أو slide up، مما يحافظ على تفاعل المستخدم واهتمامه. لكن احذر من الإفراط في الاستخدام، فالقليل من التأثيرات الأنيقة أفضل من الكثيرة المزعجة.</p>
+          
+          <h3>4️⃣ الخطوط الضخمة والجريئة (Bold Typography)</h3>
+          <p>الخطوط الكبيرة والواضحة أصبحت اتجاهاً قوياً جداً في السنوات الأخيرة. العناوين الضخمة والجريئة تجذب انتباه المستخدم فور دخوله الموقع. استخدم خطوطاً ملفتة ومميزة لعناوينك الرئيسية، مع الحفاظ على وضوح القراءة. الخطوط Sans-serif مثل Inter, Poppins, Cairo (اللي بنستخدمه هنا) هي الأكثر شيوعاً. اللعب بأحجام الخطوط وأوزانها المختلفة يخلق تسلسلاً هرمياً بصرياً جذاباً.</p>
+          
+          <h3>5️⃣ الألوان النيونية والجريئة (Neon & Bold Colors)</h3>
+          <p>الألوان النيونية والجريئة تضفي طابعاً تقنياً حديثاً وحيوياً على الموقع. ألوان مثل الأزرق الكهربائي، الأخضر النيوني، الوردي الفوشي، والأصفر الزاهي أصبحت شائعة جداً، خاصة في المواقع التقنية وشركات البرمجيات. استخدمها بحذر وللعناصر المهمة فقط مثل الأزرار الرئيسية، الروابط، والهيدرات. المزج بين الألوان النيونية والخلفيات الداكنة يعطي تبايناً رائعاً وجاذبية بصرية عالية.</p>
+          
+          <h3>6️⃣ التصميم الصوتي والتحكم بالصوت (Voice UI)</h3>
+          <p>مع انتشار المساعدات الصوتية مثل Siri و Google Assistant و Alexa، أصبح دعم الأوامر الصوتية في المواقع ميزة قوية ومستقبلية. تخيل مستخدماً يقول "أظهر لي أفضل العروض" ويقوم الموقع بتنفيذ الأمر بدون نقرة واحدة. هذا الاتجاه لا يزال في بداياته، لكنه سيكون من أهم اتجاهات السنوات القادمة. البدء بدعم بسيط للأوامر الصوتية سيميز موقعك عن المنافسين.</p>
+          
+          <h3>7️⃣ التصغير المصغر والميكروإنتراكتشنز (Micro-interactions)</h3>
+          <p>التفاعلات الصغيرة (Micro-interactions) هي الحركات الصغيرة اللي بتسعد المستخدم وتخليه يحس إن الموقع حي ويتفاعل معاه. مثلاً: زر يغير لونه عند المرور عليه، أيقونة تهتز عند الضغط، رسالة تأكيد تظهر بعد إرسال نموذج، شريط تحميل متحرك. هذه التفاصيل الصغيرة تفرق بشكل كبير في تجربة المستخدم وتخلي موقعك يبان محترف ومصنوع بحب.</p>
+          
+          <p style="background: rgba(0,210,255,0.1); padding: 20px; border-radius: 15px; margin-top: 30px;"><strong>💡 الخلاصة:</strong> التصميم الجيد يركز على تجربة المستخدم أولاً. جرب هذه الاتجاهات بحكمة في مشاريعك، ولا تبالغ في استخدامها كلها مرة واحدة. الأفضل أن تختار 2-3 اتجاهات تناسب هوية موقعك ومجال عملك. التصميم البسيط النظيف والواضح دائماً أفضل من التصميم المعقد المزدحم. تذكر: الهدف الأساسي هو إيصال المحتوى بشكل مريح وسريع. استمتع بتصميم مواقعك!</p>
+        `
+      }
+    };
+
+    function showBlog(id) {
+      const blog = blogData[id];
+      if (blog) {
+        document.getElementById('blog-full-content').innerHTML = `
+          <h1>${blog.title}</h1>
+          <div class="blog-full-meta">📅 ${blog.date}</div>
+          <div class="blog-full-content">${blog.content}</div>
+          <button class="back-to-home" onclick="closeBlog()">✖ إغلاق</button>
+        `;
+        document.getElementById('blog-overlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeBlog() {
+      document.getElementById('blog-overlay').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function openLightbox(imgSrc) {
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function showMainPage() {
+      document.getElementById('main-content').style.display = 'block';
+      document.getElementById('about-page').style.display = 'none';
+      document.getElementById('main-footer').style.display = 'block';
+      closeBlog();
+      closeLightbox();
+    }
+
+    function showAboutPage() {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('about-page').style.display = 'block';
+      document.getElementById('main-footer').style.display = 'none';
+      closeBlog();
+      closeLightbox();
+      window.scrollTo(0, 0);
+    }
+
+    function scrollToSection(sectionId) {
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    document.querySelectorAll('.cta-btn').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector('#courses');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeBlog(); closeLightbox(); }
+    });
+
+    showMainPage();
+  </script>
+</body>
+</html>
